@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Gerontologia em Fisioterapia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f7f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #005f40;
+            margin-bottom: 25px;
+        }
+
+        #question-container {
+            margin-bottom: 20px;
+        }
+
+        #question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            min-height: 50px; /* Garante espaço para perguntas maiores */
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #e0e0e0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            width: 100%;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background-color: #d0d0d0;
+        }
+
+        .option-btn.correct {
+            background-color: #28a745;
+            color: white;
+            border-color: #218838;
+        }
+
+        .option-btn.incorrect {
+            background-color: #dc3545;
+            color: white;
+            border-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Quiz Rápido: Fisioterapia em Gerontologia</h1>
+        <div id="question-container">
+            <p id="question-text">Carregando pergunta...</p>
+        </div>
+        <div id="options-container" class="options-container">
+            </div>
+    </div>
+
+    <script>
+        const questionContainer = document.getElementById('question-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        let questions = [
+            // Questões Originais
+            {
+                question: "Qual o principal objetivo da fisioterapia na prevenção de quedas em idosos?",
+                options: ["Aumentar a força muscular dos membros superiores", "Melhorar o equilíbrio e a marcha", "Aumentar a flexibilidade da coluna", "Tratar a osteoporose"],
+                answer: "Melhorar o equilíbrio e a marcha"
+            },
+            {
+                question: "A Sarcopenia, comum em idosos, refere-se a:",
+                options: ["Perda de densidade óssea", "Perda de massa e função muscular", "Diminuição da acuidade visual", "Aumento da pressão arterial"],
+                answer: "Perda de massa e função muscular"
+            },
+            {
+                question: "Qual escala é frequentemente utilizada para avaliar o equilíbrio e o risco de quedas em idosos?",
+                options: ["Escala de Glasgow", "Escala de Borg", "Escala de Berg", "Escala de Apgar"],
+                answer: "Escala de Berg"
+            },
+            {
+                question: "Exercícios de resistência (musculação) em idosos são importantes para:",
+                options: ["Apenas para ganho estético", "Prevenir a sarcopenia e melhorar a função", "Piorar a artrite", "Aumentar a frequência cardíaca em repouso"],
+                answer: "Prevenir a sarcopenia e melhorar a função"
+            },
+            {
+                question: "O que é a 'Síndrome da Fragilidade' no idoso?",
+                options: ["Uma condição de fratura óssea espontânea", "Um estado de vulnerabilidade aumentada a estressores", "Apenas um termo para descrever idosos com baixo peso", "Uma doença infecciosa comum na terceira idade"],
+                answer: "Um estado de vulnerabilidade aumentada a estressores"
+            },
+            {
+                question: "Qual tipo de exercício é mais recomendado para idosos com osteoporose visando o fortalecimento ósseo?",
+                options: ["Natação", "Exercícios de alto impacto", "Exercícios com carga e de resistência", "Alongamento passivo"],
+                answer: "Exercícios com carga e de resistência"
+            },
+            {
+                question: "Na avaliação da marcha de um idoso, qual característica pode indicar um maior risco de queda?",
+                options: ["Base de suporte alargada", "Passos longos e rápidos", "Balanço normal dos braços", "Elevação adequada dos pés"],
+                answer: "Base de suporte alargada"
+            },
+            {
+                question: "Qual o benefício da fisioterapia respiratória em idosos acamados?",
+                options: ["Apenas relaxamento", "Prevenir complicações pulmonares, como pneumonia", "Fortalecer os músculos das pernas", "Melhorar a cicatrização de feridas"],
+                answer: "Prevenir complicações pulmonares, como pneumonia"
+            },
+            // Novas Questões
+            {
+                question: "O teste 'Timed Up and Go' (TUG) avalia principalmente:",
+                options: ["A força do quadríceps", "A capacidade cognitiva", "A mobilidade funcional e o risco de quedas", "A flexibilidade dos isquiotibiais"],
+                answer: "A mobilidade funcional e o risco de quedas"
+            },
+            {
+                question: "Na reabilitação de um idoso após Acidente Vascular Encefálico (AVE), qual é uma abordagem comum?",
+                options: ["Manter o paciente em repouso absoluto", "Focar apenas no membro não afetado", "Utilizar o conceito de neuroplasticidade com exercícios repetitivos", "Evitar qualquer tipo de exercício resistido"],
+                answer: "Utilizar o conceito de neuroplasticidade com exercícios repetitivos"
+            },
+            {
+                question: "O que é cinesiofobia em idosos?",
+                options: ["Medo de espaços abertos", "Medo de se movimentar por receio de sentir dor ou cair", "Medo de altura", "Medo de frequentar a fisioterapia"],
+                answer: "Medo de se movimentar por receio de sentir dor ou cair"
+            },
+            {
+                question: "Qual o principal sintoma motor da Doença de Parkinson que a fisioterapia busca tratar?",
+                options: ["Perda de memória", "Bradicinesia (lentidão dos movimentos)", "Alterações de humor", "Dificuldade de deglutição"],
+                answer: "Bradicinesia (lentidão dos movimentos)"
+            },
+            {
+                question: "Exercícios de dupla tarefa são importantes para idosos porque:",
+                options: ["Aumentam a massa muscular mais rapidamente", "Simulam atividades diárias que exigem atenção dividida", "São mais fáceis de executar", "Diminuem a frequência cardíaca"],
+                answer: "Simulam atividades diárias que exigem atenção dividida"
+            },
+            {
+                question: "Qual o objetivo principal da fisioterapia em cuidados paliativos para idosos?",
+                options: ["Curar a doença de base", "Promover ganho de força máxima", "Melhorar a qualidade de vida e aliviar sintomas", "Reverter o processo de envelhecimento"],
+                answer: "Melhorar a qualidade de vida e aliviar sintomas"
+            },
+            {
+                question: "A incontinência urinária de esforço em idosas pode ser tratada com fisioterapia através de:",
+                options: ["Exercícios de fortalecimento do assoalho pélvico", "Uso contínuo de fraldas", "Restrição hídrica severa", "Exercícios abdominais convencionais"],
+                answer: "Exercícios de fortalecimento do assoalho pélvico"
+            },
+            {
+                question: "O que é a 'marcha festinada', característica da Doença de Parkinson?",
+                options: ["Passos lentos e muito longos", "Marcha com o corpo inclinado para trás", "Passos rápidos e curtos, com dificuldade para parar", "Marcha em que o pé 'arrasta' no chão"],
+                answer: "Passos rápidos e curtos, com dificuldade para parar"
+            },
+            {
+                question: "Qual a importância de adaptar o ambiente doméstico para um idoso com risco de quedas?",
+                options: ["Não tem importância, o foco deve ser apenas no exercício", "Serve para deixar a casa mais bonita", "É crucial para reduzir os riscos, removendo tapetes e melhorando a iluminação", "Serve apenas para idosos que usam cadeira de rodas"],
+                answer: "É crucial para reduzir os riscos, removendo tapetes e melhorando a iluminação"
+            },
+            {
+                question: "Na osteoartrite de joelho em idosos, a fisioterapia visa principalmente:",
+                options: ["Aumentar o impacto na articulação", "Fortalecer a musculatura ao redor do joelho e melhorar a função", "Substituir a necessidade de cirurgia em todos os casos", "Imobilizar completamente a articulação"],
+                answer: "Fortalecer a musculatura ao redor do joelho e melhorar a função"
+            }
+        ];
+
+        let usedQuestionIndexes = [];
+
+        function loadRandomQuestion() {
+            optionsContainer.innerHTML = '';
+
+            if (usedQuestionIndexes.length === questions.length) {
+                // Opcional: Mostrar uma mensagem de fim de quiz ou reiniciar
+                questionText.textContent = "Parabéns, você completou o quiz! Reiniciando...";
+                usedQuestionIndexes = [];
+                setTimeout(loadRandomQuestion, 2000);
+                return;
+            }
+
+            let questionIndex;
+            do {
+                questionIndex = Math.floor(Math.random() * questions.length);
+            } while (usedQuestionIndexes.includes(questionIndex));
+
+            usedQuestionIndexes.push(questionIndex);
+            const currentQuestion = questions[questionIndex];
+
+            questionText.textContent = currentQuestion.question;
+
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option-btn');
+                button.addEventListener('click', () => selectAnswer(button, currentQuestion.answer));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedButton, correctAnswer) {
+            const allOptions = document.querySelectorAll('.option-btn');
+            
+            allOptions.forEach(btn => btn.disabled = true);
+
+            if (selectedButton.textContent === correctAnswer) {
+                selectedButton.classList.add('correct');
+            } else {
+                selectedButton.classList.add('incorrect');
+                allOptions.forEach(btn => {
+                    if (btn.textContent === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            setTimeout(loadRandomQuestion, 1800); // Aumentei um pouco o tempo para dar para ler a resposta
+        }
+
+        // Inicia o quiz
+        loadRandomQuestion();
+    </script>
+
+</body>
+</html>
